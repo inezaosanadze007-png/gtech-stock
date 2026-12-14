@@ -554,7 +554,52 @@ export type Database = {
         ];
       };
     };
-    Views: Record<string, never>;
+    Views: {
+      v_sale_item_margins: {
+        Row: {
+          sale_item_id: string;
+          sale_id: string;
+          sale_date: string;
+          customer_id: string;
+          customer_name: string;
+          unit_id: string;
+          serial: string;
+          product_id: string;
+          product_label: string;
+          supplier_id: string;
+          price_gel: number;
+          landed_cost_gel: number;
+          margin_gel: number;
+        };
+        Relationships: [];
+      };
+      v_stock_snapshot: {
+        Row: {
+          unit_id: string;
+          serial: string;
+          product_id: string;
+          product_label: string;
+          supplier_id: string;
+          supplier_name: string;
+          shipment_id: string;
+          shipment_date: string;
+          landed_cost_gel: number;
+          days_in_stock: number;
+        };
+        Relationships: [];
+      };
+      v_unit_warranty_stats: {
+        Row: {
+          unit_id: string;
+          product_id: string;
+          product_label: string;
+          supplier_id: string;
+          supplier_name: string;
+          has_claim: boolean;
+        };
+        Relationships: [];
+      };
+    };
     Functions: {
       import_products: {
         Args: { payload: Json };

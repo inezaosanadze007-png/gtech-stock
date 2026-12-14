@@ -374,4 +374,85 @@ export const ka = {
     importing: "მიმდინარეობს იმპორტი...",
     rateMismatchInGroup: "ამ ინვოისის ფარგლებში კურსი უნდა იყოს ერთნაირი ყველა მწკრივში",
   },
+
+  reports: {
+    title: "რეპორტები",
+
+    filter: {
+      thisMonth: "ეს თვე",
+      lastMonth: "წინა თვე",
+      thisYear: "ეს წელი",
+      custom: "მორგებული",
+      from: "დან",
+      to: "მდე",
+    },
+
+    periodSection: "ამ პერიოდში",
+    currentSection: "ამჟამად",
+
+    cards: {
+      revenue: "შემოსავალი",
+      cogs: "თვითღირებულება",
+      margin: "მთლიანი მარჟა",
+      marginPct: "მარჟა %",
+      unitsSold: "გაყიდული ერთეულები",
+      stockValue: "მარაგის ღირებულება",
+      unitsInStock: "ერთეულები მარაგში",
+    },
+
+    monthlyChartTitle: "შემოსავალი და მარჟა თვეების მიხედვით",
+    legendRevenue: "შემოსავალი",
+    legendMargin: "მარჟა",
+
+    exportButton: "Excel-ში ექსპორტი",
+    empty: "მონაცემები არ მოიძებნა",
+
+    tables: {
+      monthly: {
+        title: "ცხრილი თვეების მიხედვით",
+        month: "თვე",
+        revenue: "შემოსავალი (₾)",
+        margin: "მარჟა (₾)",
+        marginPct: "მარჟა (%)",
+      },
+      byProduct: {
+        title: "მარჟა პროდუქტების მიხედვით",
+        product: "პროდუქტი",
+        revenue: "შემოსავალი (₾)",
+        cogs: "თვითღირებულება (₾)",
+        margin: "მარჟა (₾)",
+        marginPct: "მარჟა (%)",
+        unitsSold: "ერთეულები",
+      },
+      byStore: {
+        title: "შემოსავალი და მარჟა მაღაზიების მიხედვით",
+        store: "მაღაზია",
+        revenue: "შემოსავალი (₾)",
+        margin: "მარჟა (₾)",
+        marginPct: "მარჟა (%)",
+      },
+      slowStock: {
+        title: "ნელი მარაგი (60+ დღე)",
+        serial: "სერიული",
+        product: "პროდუქტი",
+        supplier: "მომწოდებელი",
+        daysInStock: "დღე მარაგში",
+        landedCost: "თვითღირებულება (₾)",
+      },
+      warrantyByProduct: {
+        title: "საგარანტიო დაბრუნების % პროდუქტების მიხედვით",
+        product: "პროდუქტი",
+        sold: "გაყიდული",
+        claimed: "პრეტენზიით",
+        ratePct: "% ",
+      },
+      warrantyBySupplier: {
+        title: "საგარანტიო დაბრუნების % მომწოდებლების მიხედვით",
+        supplier: "მომწოდებელი",
+        sold: "გაყიდული",
+        claimed: "პრეტენზიით",
+        ratePct: "%",
+      },
+    },
+  },
 } as const;
