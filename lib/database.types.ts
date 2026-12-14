@@ -3,6 +3,8 @@
 // Regenerate with the Supabase CLI once the project is linked:
 //   supabase gen types typescript --linked > lib/database.types.ts
 
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
 export type AllocationMethod = "by_value" | "by_quantity";
 export type Currency = "USD" | "GEL";
 export type ShipmentStatus = "draft" | "finalized";
@@ -553,7 +555,24 @@ export type Database = {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      import_products: {
+        Args: { payload: Json };
+        Returns: void;
+      };
+      import_stores: {
+        Args: { payload: Json };
+        Returns: void;
+      };
+      import_stock: {
+        Args: { payload: Json };
+        Returns: void;
+      };
+      import_sales: {
+        Args: { payload: Json };
+        Returns: void;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };

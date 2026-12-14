@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { ka } from "@/lib/i18n/ka";
 import { SettingsForm } from "@/components/settings/settings-form";
@@ -18,6 +19,13 @@ export default async function SettingsPage() {
       {settings && <SettingsForm settings={settings} />}
 
       <CostTypesManager costTypes={costTypes ?? []} />
+
+      <Link
+        href="/settings/import"
+        className="block rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-center text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+      >
+        {ka.import.title}
+      </Link>
     </div>
   );
 }

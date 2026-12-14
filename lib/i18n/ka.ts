@@ -26,6 +26,54 @@ export function alreadyInSaleMessage(serial: string): string {
   return `სერიული ნომერი "${serial}" უკვე დამატებულია ამ გაყიდვაში`;
 }
 
+export function importSummaryMessage(okCount: number, errorCount: number): string {
+  return `სწორია: ${okCount} · შეცდომებით: ${errorCount}`;
+}
+
+export function importSuccessMessage(count: number): string {
+  return `იმპორტირებულია ${count} ჩანაწერი`;
+}
+
+export function missingFieldMessage(fieldLabel: string): string {
+  return `ველი "${fieldLabel}" სავალდებულოა`;
+}
+
+export function badDateMessage(fieldLabel: string): string {
+  return `ველში "${fieldLabel}" თარიღი არასწორია`;
+}
+
+export function badNumberMessage(fieldLabel: string): string {
+  return `ველში "${fieldLabel}" რიცხვი არასწორია`;
+}
+
+export function duplicateInFileMessage(fieldLabel: string): string {
+  return `"${fieldLabel}" დუბლირებულია ფაილში`;
+}
+
+export function unknownProductMessage(label: string): string {
+  return `პროდუქტი ვერ მოიძებნა: ${label}`;
+}
+
+export function unknownSupplierMessage(name: string): string {
+  return `მომწოდებელი ვერ მოიძებნა: ${name}`;
+}
+
+export function unknownStoreMessage(name: string): string {
+  return `მაღაზია ვერ მოიძებნა: ${name}`;
+}
+
+export function unknownSerialMessage(serial: string): string {
+  return `სერიული ნომერი "${serial}" ვერ მოიძებნა`;
+}
+
+export function serialExistsMessage(serial: string): string {
+  return `სერიული ნომერი "${serial}" უკვე არსებობს სისტემაში`;
+}
+
+export function barcodeExistsMessage(barcode: string): string {
+  return `ბარკოდი "${barcode}" უკვე გამოყენებულია`;
+}
+
 export const ka = {
   appName: "GTech საწყობი",
   appFullName: "GTech Distribution",
@@ -258,5 +306,72 @@ export const ka = {
     totalGel: "ჯამი (₾)",
     totalMargin: "ჯამური მარჟა",
     backToList: "გაყიდვების სია",
+  },
+
+  lookup: {
+    placeholder: "სერიული ნომერი",
+    scan: "სკანირება",
+    search: "ძებნა",
+    searching: "იძებნება...",
+    notFound: "სერიული ნომერი ვერ მოიძებნა",
+
+    badgeNotGtech: "არ არის GTech-ის ერთეული",
+    badgeNotSold: "ჯერ არ გაყიდულა",
+    badgeUnderWarranty: "გარანტიაში",
+    badgeWarrantyExpired: "გარანტია ამოიწურა",
+
+    product: "პროდუქტი",
+    shipment: "მიღება",
+    supplier: "მომწოდებელი",
+    landedCost: "თვითღირებულება",
+    status: "სტატუსი",
+
+    store: "მაღაზია",
+    phone: "ტელეფონი",
+    saleDate: "გაყიდვის თარიღი",
+    invoiceNo: "ინვოისის ნომერი",
+    price: "ფასი",
+    warrantyEnd: "გარანტიის ვადა",
+
+    openClaim: "პრეტენზიის გახსნა",
+    claimsHistory: "პრეტენზიების ისტორია",
+    noClaimsYet: "პრეტენზია ჯერ არ არის დამატებული",
+    allClaims: "ყველა პრეტენზია",
+  },
+
+  warrantyClaims: {
+    title: "პრეტენზიები",
+    dateReceived: "მიღების თარიღი",
+    issue: "პრობლემის აღწერა",
+    resolution: "გადაწყვეტა",
+    closedDate: "დახურვის თარიღი",
+    filterByStatus: "სტატუსით გაფილტვრა",
+    allStatuses: "ყველა",
+    empty: "პრეტენზია არ მოიძებნა",
+    statusLabels: {
+      open: "გახსნილი",
+      sent_to_supplier: "მომწოდებელთან გაგზავნილი",
+      repaired: "შეკეთებული",
+      replaced: "შეცვლილი",
+      refunded: "თანხა დაბრუნებული",
+      rejected: "უარყოფილი",
+    },
+  },
+
+  import: {
+    title: "Excel იმპორტი",
+    typeLabels: {
+      products: "პროდუქტები",
+      stores: "მაღაზიები",
+      stock: "მარაგი",
+      sales: "გაყიდვები",
+    },
+    downloadTemplate: "შაბლონის ჩამოტვირთვა",
+    check: "შემოწმება",
+    checking: "მოწმდება...",
+    row: "მწკრივი",
+    confirmImport: "იმპორტი",
+    importing: "მიმდინარეობს იმპორტი...",
+    rateMismatchInGroup: "ამ ინვოისის ფარგლებში კურსი უნდა იყოს ერთნაირი ყველა მწკრივში",
   },
 } as const;
