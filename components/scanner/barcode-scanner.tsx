@@ -7,13 +7,22 @@ import { BarcodeFormat, DecodeHintType } from "@zxing/library";
 import { ka } from "@/lib/i18n/ka";
 import { inputClass, primaryButtonClass } from "@/lib/ui";
 
+// Broad format list: product barcodes are EAN/UPC, but serial-number
+// labels printed by hardware makers vary a lot (CODE_128, CODE_39, ITF
+// are all common on asset/serial tags) — narrowing this to only EAN/UPC
+// silently fails to decode anything else.
 const HINTS = new Map<DecodeHintType, unknown>([
   [
     DecodeHintType.POSSIBLE_FORMATS,
     [
       BarcodeFormat.CODE_128,
+      BarcodeFormat.CODE_39,
+      BarcodeFormat.CODABAR,
+      BarcodeFormat.ITF,
       BarcodeFormat.EAN_13,
+      BarcodeFormat.EAN_8,
       BarcodeFormat.UPC_A,
+      BarcodeFormat.UPC_E,
       BarcodeFormat.QR_CODE,
       BarcodeFormat.DATA_MATRIX,
     ],
@@ -73,7 +82,17 @@ export function BarcodeScanner({ onDetected, onClose, continuous = false }: Barc
 
     reader
       .decodeFromConstraints(
-        { video: { facingMode: { ideal: "environment" } } },
+        {
+          video: {
+            facingMode: { ideal: "environment" },
+            // Default camera resolution on many phones is too low to
+            // resolve the narrow bars of a small serial-number barcode —
+            // request a sharper stream (browsers clamp to the nearest
+            // supported size, so this never fails as an "ideal" hint).
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+          },
+        },
         videoRef.current ?? undefined,
         (result) => {
           if (result && !cancelled) acceptCode(result.getText());
