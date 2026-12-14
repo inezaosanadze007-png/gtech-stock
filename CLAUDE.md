@@ -20,10 +20,10 @@ One shared email + password account in Supabase Auth. Public sign-up disabled. E
 
 ## Currency
 - Purchases in USD, sales in GEL. Store both.
-- Rate source: official National Bank of Georgia (NBG) rate, GEL per 1 USD, from the NBG public JSON API on nbg.gov.ge. Verify the current endpoint before coding. Fallback: api.frankfurter.dev with provider NBG.
-- Cache rates in exchange_rates by date. Weekends and holidays use the most recent earlier published rate.
-- Every money row saves: amount, currency, rate used, rate date, amount_gel. Never recalculate old transactions with new rates.
-- I can manually override the rate on any transaction (e.g. my bank's actual rate).
+- No automatic rate feed. The rate on every transaction (shipment, supplier payment, cost line, sale) is entered by hand: required, positive, up to 4 decimals.
+- Pre-fill the rate field with the last rate I entered anywhere, clearly marked as a suggestion to check ("last used rate — check before saving"). Never save a suggested rate without me seeing it first.
+- A small "kursi.ge" button next to every rate field opens https://kursi.ge in a new tab so I can check the market rate. No auto-fetch from kursi.ge or anywhere else — checked, no public documented API exists; don't scrape it or add another rate source without asking.
+- Every money row saves: amount, currency, rate used, rate date, amount_gel, and rate_source (currently always 'manual', kept open for other sources later). Never recalculate old transactions with new rates.
 
 ## Landed cost
 - A shipment = one purchase from one supplier. Status: draft -> finalized.
@@ -42,15 +42,14 @@ One shared email + password account in Supabase Auth. Public sign-up disabled. E
 - suppliers: name, country, contact, notes
 - customers (stores): name, tax_id, contact_person, phone, address, notes
 - products: brand, model, name, capacity, barcode (EAN/UPC, unique, nullable), warranty_months, notes
-- shipments: supplier_id, date, supplier_invoice_no, allocation_method, status, notes
+- shipments: supplier_id, date, supplier_invoice_no, allocation_method, rate, rate_source, status, notes
 - cost_types: name_ka, default_currency, include_in_landed_cost (default true), is_import_vat, sort_order, archived
-- shipment_costs: shipment_id, cost_type_id, amount, currency, date, rate, amount_gel, note
-- supplier_payments: shipment_id, date, amount_usd, rate, amount_gel
+- shipment_costs: shipment_id, cost_type_id, amount, currency, date, rate, rate_source, amount_gel, note
+- supplier_payments: shipment_id, date, amount_usd, rate, rate_source, amount_gel
 - units: serial (unique, required), product_id, shipment_id, unit_cost_usd, rate, unit_cost_gel, allocated_cost_gel, landed_cost_gel, status (in_stock, sold, returned, in_repair, replaced, written_off)
-- sales: customer_id, date, invoice_no, rate, notes
+- sales: customer_id, date, invoice_no, rate, rate_source, notes
 - sale_items: sale_id, unit_id (unique), price_gel, price_usd, warranty_end
 - warranty_claims: unit_id, date_received, issue, status (open, sent_to_supplier, repaired, replaced, refunded, rejected), resolution, closed_date
-- exchange_rates: date (primary key), usd_gel, source
 
 ## Key behaviour
 - Scanner works on iPhone Safari and Android Chrome. Also accepts typing and USB/Bluetooth scanners (keyboard input). Vibrate or beep on a successful scan.
