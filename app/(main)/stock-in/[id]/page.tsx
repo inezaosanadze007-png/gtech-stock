@@ -43,7 +43,7 @@ export default async function ShipmentPage({ params }: PageProps<"/stock-in/[id]
       .eq("shipment_id", id)
       .order("date", { ascending: true }),
     supabase.from("cost_types").select("*").order("sort_order", { ascending: true }),
-    supabase.from("settings").select("vat_registered").eq("id", true).single(),
+    supabase.from("settings").select("vat_registered").single(),
   ]);
 
   const disabled = shipment.status !== "draft";

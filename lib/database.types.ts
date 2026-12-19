@@ -1,5 +1,7 @@
 // Hand-written to match the shape of `supabase gen types typescript`.
-// Keep in sync with supabase/migrations/20261213120000_init_schema.sql.
+// Keep in sync with supabase/migrations/20261213120000_init_schema.sql
+// and the multi-tenancy migrations (20261219120000_create_organizations.sql,
+// 20261219120100_add_organization_id.sql, 20261219120200_org_scoped_rls.sql).
 // Regenerate with the Supabase CLI once the project is linked:
 //   supabase gen types typescript --linked > lib/database.types.ts
 
@@ -22,13 +24,64 @@ export type WarrantyClaimStatus =
   | "replaced"
   | "refunded"
   | "rejected";
+export type MemberRole = "owner" | "staff" | "viewer";
 
 export type Database = {
   public: {
     Tables: {
+      organizations: {
+        Row: {
+          id: string;
+          name: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      organization_members: {
+        Row: {
+          organization_id: string;
+          user_id: string;
+          role: MemberRole;
+          created_at: string;
+        };
+        Insert: {
+          organization_id: string;
+          user_id: string;
+          role: MemberRole;
+          created_at?: string;
+        };
+        Update: {
+          organization_id?: string;
+          user_id?: string;
+          role?: MemberRole;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "organization_members_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       settings: {
         Row: {
-          id: boolean;
+          organization_id: string;
           vat_registered: boolean;
           default_allocation: AllocationMethod;
           default_warranty_months: number;
@@ -36,7 +89,7 @@ export type Database = {
           updated_at: string;
         };
         Insert: {
-          id?: boolean;
+          organization_id?: string;
           vat_registered?: boolean;
           default_allocation?: AllocationMethod;
           default_warranty_months?: number;
@@ -44,18 +97,27 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
-          id?: boolean;
+          organization_id?: string;
           vat_registered?: boolean;
           default_allocation?: AllocationMethod;
           default_warranty_months?: number;
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "settings_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: true;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       suppliers: {
         Row: {
           id: string;
+          organization_id: string;
           name: string;
           country: string | null;
           contact: string | null;
@@ -66,6 +128,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           name: string;
           country?: string | null;
           contact?: string | null;
@@ -76,6 +139,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           name?: string;
           country?: string | null;
           contact?: string | null;
@@ -84,11 +148,20 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "suppliers_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       customers: {
         Row: {
           id: string;
+          organization_id: string;
           name: string;
           tax_id: string | null;
           contact_person: string | null;
@@ -101,6 +174,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           name: string;
           tax_id?: string | null;
           contact_person?: string | null;
@@ -113,6 +187,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           name?: string;
           tax_id?: string | null;
           contact_person?: string | null;
@@ -123,11 +198,20 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "customers_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       products: {
         Row: {
           id: string;
+          organization_id: string;
           brand: string;
           model: string;
           name: string;
@@ -141,6 +225,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           brand: string;
           model: string;
           name: string;
@@ -154,6 +239,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           brand?: string;
           model?: string;
           name?: string;
@@ -165,11 +251,20 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "products_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       shipments: {
         Row: {
           id: string;
+          organization_id: string;
           supplier_id: string;
           date: string;
           supplier_invoice_no: string | null;
@@ -183,6 +278,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           supplier_id: string;
           date: string;
           supplier_invoice_no?: string | null;
@@ -196,6 +292,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           supplier_id?: string;
           date?: string;
           supplier_invoice_no?: string | null;
@@ -215,11 +312,19 @@ export type Database = {
             referencedRelation: "suppliers";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "shipments_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
         ];
       };
       cost_types: {
         Row: {
           id: string;
+          organization_id: string;
           name_ka: string;
           default_currency: Currency;
           include_in_landed_cost: boolean;
@@ -231,6 +336,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           name_ka: string;
           default_currency: Currency;
           include_in_landed_cost?: boolean;
@@ -242,6 +348,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           name_ka?: string;
           default_currency?: Currency;
           include_in_landed_cost?: boolean;
@@ -251,11 +358,20 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "cost_types_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       shipment_costs: {
         Row: {
           id: string;
+          organization_id: string;
           shipment_id: string;
           cost_type_id: string;
           amount: number;
@@ -270,6 +386,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           shipment_id: string;
           cost_type_id: string;
           amount: number;
@@ -284,6 +401,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           shipment_id?: string;
           cost_type_id?: string;
           amount?: number;
@@ -311,11 +429,19 @@ export type Database = {
             referencedRelation: "cost_types";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "shipment_costs_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
         ];
       };
       supplier_payments: {
         Row: {
           id: string;
+          organization_id: string;
           shipment_id: string;
           date: string;
           amount_usd: number;
@@ -327,6 +453,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           shipment_id: string;
           date: string;
           amount_usd: number;
@@ -338,6 +465,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           shipment_id?: string;
           date?: string;
           amount_usd?: number;
@@ -355,11 +483,19 @@ export type Database = {
             referencedRelation: "shipments";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "supplier_payments_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
         ];
       };
       units: {
         Row: {
           id: string;
+          organization_id: string;
           serial: string;
           product_id: string;
           shipment_id: string;
@@ -374,6 +510,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           serial: string;
           product_id: string;
           shipment_id: string;
@@ -388,6 +525,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           serial?: string;
           product_id?: string;
           shipment_id?: string;
@@ -415,11 +553,19 @@ export type Database = {
             referencedRelation: "shipments";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "units_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
         ];
       };
       sales: {
         Row: {
           id: string;
+          organization_id: string;
           customer_id: string;
           date: string;
           invoice_no: string | null;
@@ -431,6 +577,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           customer_id: string;
           date: string;
           invoice_no?: string | null;
@@ -442,6 +589,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           customer_id?: string;
           date?: string;
           invoice_no?: string | null;
@@ -459,11 +607,19 @@ export type Database = {
             referencedRelation: "customers";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "sales_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
         ];
       };
       sale_items: {
         Row: {
           id: string;
+          organization_id: string;
           sale_id: string;
           unit_id: string;
           price_gel: number;
@@ -474,6 +630,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           sale_id: string;
           unit_id: string;
           price_gel: number;
@@ -484,6 +641,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           sale_id?: string;
           unit_id?: string;
           price_gel?: number;
@@ -507,11 +665,19 @@ export type Database = {
             referencedRelation: "units";
             referencedColumns: ["id"];
           },
+          {
+            foreignKeyName: "sale_items_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
         ];
       };
       warranty_claims: {
         Row: {
           id: string;
+          organization_id: string;
           unit_id: string;
           date_received: string;
           issue: string;
@@ -523,6 +689,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          organization_id?: string;
           unit_id: string;
           date_received: string;
           issue: string;
@@ -534,6 +701,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          organization_id?: string;
           unit_id?: string;
           date_received?: string;
           issue?: string;
@@ -549,6 +717,13 @@ export type Database = {
             columns: ["unit_id"];
             isOneToOne: false;
             referencedRelation: "units";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "warranty_claims_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
             referencedColumns: ["id"];
           },
         ];
@@ -601,6 +776,10 @@ export type Database = {
       };
     };
     Functions: {
+      get_current_org_id: {
+        Args: Record<PropertyKey, never>;
+        Returns: string;
+      };
       import_products: {
         Args: { payload: Json };
         Returns: void;

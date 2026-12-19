@@ -35,7 +35,7 @@ export async function recalculateShipment(shipmentId: string): Promise<void> {
         .from("shipment_costs")
         .select("cost_type_id, amount_gel")
         .eq("shipment_id", shipmentId),
-      supabase.from("settings").select("vat_registered").eq("id", true).single(),
+      supabase.from("settings").select("vat_registered").single(),
     ]);
 
   if (!units) return;

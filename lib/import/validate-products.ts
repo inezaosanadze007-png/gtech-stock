@@ -25,7 +25,7 @@ export async function validateProducts(rows: SheetRow[]): Promise<ValidatedRow<R
 
   const [{ data: existingProducts }, { data: settings }] = await Promise.all([
     supabase.from("products").select("barcode"),
-    supabase.from("settings").select("default_warranty_months").eq("id", true).single(),
+    supabase.from("settings").select("default_warranty_months").single(),
   ]);
 
   const existingBarcodes = new Set(

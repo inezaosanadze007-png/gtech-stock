@@ -21,14 +21,11 @@ export async function updateSettings(input: SettingsInput): Promise<ActionResult
   }
 
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("settings")
-    .update({
-      vat_registered: input.vatRegistered,
-      default_allocation: input.defaultAllocation,
-      default_warranty_months: input.defaultWarrantyMonths,
-    })
-    .eq("id", true);
+  const { error } = await supabase.from("settings").update({
+    vat_registered: input.vatRegistered,
+    default_allocation: input.defaultAllocation,
+    default_warranty_months: input.defaultWarrantyMonths,
+  });
 
   if (error) return { error: ka.common.saveError };
   return { ok: true };

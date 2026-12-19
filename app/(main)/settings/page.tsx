@@ -8,7 +8,7 @@ export default async function SettingsPage() {
   const supabase = await createClient();
 
   const [{ data: settings }, { data: costTypes }] = await Promise.all([
-    supabase.from("settings").select("*").eq("id", true).single(),
+    supabase.from("settings").select("*").single(),
     supabase.from("cost_types").select("*").order("sort_order", { ascending: true }),
   ]);
 

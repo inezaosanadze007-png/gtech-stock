@@ -11,7 +11,7 @@ export default async function NewShipmentPage() {
       .select("id, name")
       .eq("archived", false)
       .order("name", { ascending: true }),
-    supabase.from("settings").select("default_allocation").eq("id", true).single(),
+    supabase.from("settings").select("default_allocation").single(),
   ]);
 
   return (
